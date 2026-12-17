@@ -54,13 +54,12 @@ Maintain a concise [decision trail](decision-trail.md) in the existing task reco
 Read [Sequence Verifiable Units](../skills/principle-sequence-verifiable-units/SKILL.md) before planning units. Enforce its autonomous size limits on local commits and planned delivery groups; this does not authorize opening PRs.
 
 1. Record the baseline and success predicate.
-2. Work in small, independently verifiable units.
+2. For each small, independently verifiable unit, choose the [engineering workflow](../SKILL.md#pick-the-route) that fits the task. Keep its diagnostic, approval and verification requirements. If a required decision is unavailable, defer that action and continue independent work within the confirmed plan.
 3. Verify each unit before continuing.
 4. If a local commit helps preserve a verified unit and the confirmed plan allows it, create one local commit for that unit. Leave unrelated user changes out. If the plan excludes commits, leave the work uncommitted.
 5. Measure the result against the baseline.
 6. Revert an experiment that does not improve its agreed measure and is not required for the primary objective.
-7. After the primary objective, seek related work only inside the agreed scope and only when it has a predeclared or defensible measurable outcome.
-8. Stop when no useful measurable work remains, even if eight hours have not elapsed.
+7. Stop at the primary objective unless the confirmed plan explicitly authorizes specific follow-up work. Keep any follow-up within its agreed scope, measurable outcome and remaining budget.
 
 ### Persistence within the agreed limits
 
@@ -69,7 +68,6 @@ Read [Sequence Verifiable Units](../skills/principle-sequence-verifiable-units/S
 - Respect the stopping conditions agreed during the interview. When a line stops producing useful evidence, record what was tried and move to independent authorized work if any remains. Otherwise leave a recoverable state and report the blocker.
 - Track elapsed time or usage only through available measurements. If a requested token or cost budget cannot be measured reliably, disclose that before the run and agree on an observable alternative; do not claim precise budget enforcement from estimates.
 - When waiting for an external event is within scope, use the product's supported wait or monitoring mechanism. Avoid frequent unchanged polling. Scheduling future execution requires the appropriate mechanism and authorization; instructions in this file do not create a wake-up or expand remote-write permissions.
-- On reaching the primary objective, follow the agreed completion policy. Stop unless follow-up work was explicitly authorized, and keep any continuation inside its scope and remaining budget. Do not search for extra work just to fill the night.
 
 Good additional-work priorities are root-cause corrections, less code or branching, fewer dependencies, faster execution, fewer errors, fewer user steps, stronger core-journey reliability, or a business metric already available in the local evidence.
 

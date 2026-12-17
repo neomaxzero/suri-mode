@@ -45,11 +45,14 @@ Do not edit code in this route unless the user also asks for a change.
 
 ## Bug fix
 
-1. Reproduce the reported behavior when possible and preserve the evidence. If reproduction is unavailable, state that and use source, logs, or traces. Trace the suspected mechanism from cause to symptom. Use a focused check when a credible alternative could change the fix. Proceed with a supported, low-impact correction within scope. If material diagnostic uncertainty remains or impact is high, read [Prove the Cause](../skills/principle-prove-the-cause/SKILL.md) and obtain explicit approval before correction. Repeat the original flow after the fix.
-2. Add or extend tests only for important regressions, core user journeys, security, permissions, payments, data loss, or behavior that is otherwise difficult to verify. Tests supplement the causal evidence; passing tests do not establish the diagnosis.
-3. When a regression test offers useful protection, express observable behavior using an appropriate existing component or integration test path. Confirm it fails for the intended reason before correction, then passes after the fix. Respect the diagnostic approval gate before changing production behavior.
-4. Avoid trivial assertions, tests of internal call sequences, excessive mocks, or new infrastructure that costs more than the protection warrants. If an automated regression test is impractical, use a reproducible behavior check and explain the limitation; do not claim failing-before evidence that was not observed.
-5. Preserve assertions for required behavior. Do not weaken them to accommodate an incorrect implementation. Run relevant nearby checks proportionately after correction.
+1. Reproduce the reported behavior and preserve the evidence. If reproduction is unavailable, state the limitation and use source, logs, or traces.
+2. Trace the mechanism from cause to symptom. Use a focused check when a credible alternative could change the fix. Passing tests alone do not establish the cause.
+3. Before changing production behavior, add or extend a regression test when it offers meaningful protection. Prefer an existing component or integration test that checks observable behavior. Confirm it fails for the intended reason. If automation is impractical, use a reproducible behavior check where possible and report any missing evidence.
+4. If material diagnostic uncertainty remains or impact is high, follow [Prove the Cause](../skills/principle-prove-the-cause/SKILL.md) and obtain explicit approval before correction. Safe investigation can continue while approval is pending.
+5. Apply the smallest supported correction within the authorized scope. Preserve assertions for required behavior.
+6. Repeat the original flow, confirm the regression test passes if added, and run relevant nearby checks.
+
+Prioritize important regressions, core user journeys, security, permissions, payments, data loss, and behavior that is difficult to verify. Avoid trivial assertions, tests of internal call sequences, excessive mocks, or test infrastructure that costs more than the protection warrants.
 
 Before calling a fix complete, ask: **What realistic case could still fail even if the reported example passes?** Check the strongest counterexample through the same user flow. If you can’t run that check, state which case remains unverified.
 
@@ -57,7 +60,7 @@ Before calling a fix complete, ask: **What realistic case could still fail even 
 
 1. Understand the current user behavior and nearby conventions.
 2. Name the core data shape and boundaries before writing logic.
-3. When a relevant decision exists, compare at least two credible options and their debt.
+3. Compare viable alternatives only when an unresolved question could materially change the design. Reuse an established pattern when it fits.
 4. Pause for the user only when the decision meets the important-decision threshold.
 5. Implement the smallest useful vertical slice.
 6. Verify the behavior through the real user surface.
