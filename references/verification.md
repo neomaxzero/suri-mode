@@ -1,6 +1,6 @@
 # Proportional verification
 
-Read [Prove It Works](../skills/principle-prove-it-works/SKILL.md) before implementation to define success, then apply it before declaring completion. It owns the general evidence standard; the sections below cover specific verification surfaces.
+Use the section that matches the change. For a consequential result that is hard to observe, use [Prove It Works](../skills/principle-prove-it-works/SKILL.md) to match the claim to direct evidence.
 
 ## Every change
 
@@ -9,11 +9,18 @@ Read [Prove It Works](../skills/principle-prove-it-works/SKILL.md) before implem
 ## Web features and UI
 
 - Run relevant static checks and existing tests.
-- Drive the application with Playwright.
+- If the user names a browser, use it. In Orca-managed sessions, otherwise use Orca's embedded browser and the `orca-cli` skill when available. In other sessions, use the repository's browser workflow or Playwright if it has none. If the required surface is unavailable, report the gap.
 - Verify the changed journey as a user.
 - Visually inspect every UI change, including small ones.
 - Check browser console and relevant network errors.
 - Capture visual evidence when it helps comparison or review.
+
+## Visual fidelity
+
+- For a migration without redesign, preserve appearance and behavior across the affected states and supported viewports. Capture the baseline before changing the implementation and compare under equivalent data, fonts, browser or native runtime, and viewport conditions.
+- Reuse existing screenshot comparisons when available. Investigate differences; tolerate only justified rendering variation, not unexplained layout, content, or interaction changes. Do not alter baselines or weaken checks just to pass. An intended visual change requires agreement.
+- When building from a design reference, prioritize perceptual fidelity, responsive behavior, and interaction. Pixel-perfect matching is required only when explicitly requested. Agree relevant comparison conditions and resolve rendering noise rather than running an unbounded zero-diff loop.
+- Images verify appearance, not behavior. Exercise the changed interaction as well, and disclose any unsupported comparison surface.
 
 ## Native mobile features and UI
 
@@ -41,6 +48,8 @@ Read [Prove It Works](../skills/principle-prove-it-works/SKILL.md) before implem
 - Check for unintended visible behavior changes.
 
 ## Tests
+
+Run relevant existing checks and verify the changed user flow. Once they pass, stop testing unless new changes, failures, or unresolved risks justify broader or repeated checks. Complete repository-required checks before declaring completion.
 
 Create or extend tests only when the behavior is important enough to justify maintenance. Strong candidates include:
 

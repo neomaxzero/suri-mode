@@ -45,11 +45,13 @@ Do not edit code in this route unless the user also asks for a change.
 
 ## Bug fix
 
-1. Read and follow [Prove the Cause](../skills/principle-prove-the-cause/SKILL.md) for diagnosis, approval gates, correction, and causal verification.
+1. Reproduce the reported behavior when possible and preserve the evidence. If reproduction is unavailable, state that and use source, logs, or traces. Trace the suspected mechanism from cause to symptom. Use a focused check when a credible alternative could change the fix. Proceed with a supported, low-impact correction within scope. If material diagnostic uncertainty remains or impact is high, read [Prove the Cause](../skills/principle-prove-the-cause/SKILL.md) and obtain explicit approval before correction. Repeat the original flow after the fix.
 2. Add or extend tests only for important regressions, core user journeys, security, permissions, payments, data loss, or behavior that is otherwise difficult to verify. Tests supplement the causal evidence; passing tests do not establish the diagnosis.
 3. When a regression test offers useful protection, express observable behavior using an appropriate existing component or integration test path. Confirm it fails for the intended reason before correction, then passes after the fix. Respect the diagnostic approval gate before changing production behavior.
 4. Avoid trivial assertions, tests of internal call sequences, excessive mocks, or new infrastructure that costs more than the protection warrants. If an automated regression test is impractical, use a reproducible behavior check and explain the limitation; do not claim failing-before evidence that was not observed.
 5. Preserve assertions for required behavior. Do not weaken them to accommodate an incorrect implementation. Run relevant nearby checks proportionately after correction.
+
+Before calling a fix complete, ask: **What realistic case could still fail even if the reported example passes?** Check the strongest counterexample through the same user flow. If you can’t run that check, state which case remains unverified.
 
 ## Feature
 
@@ -77,6 +79,13 @@ Do not edit code in this route unless the user also asks for a change.
 4. Make one small structural change at a time.
 5. Verify behavior after each meaningful unit.
 6. Confirm the result reduced the targeted burden. Do not call movement or renaming an improvement by itself.
+
+## Prototypes
+
+- Prototype only to resolve a concrete uncertainty or fulfill an explicit prototype request. Choose the smallest experiment that can answer it; a working sketch cannot decide the user's product preferences for them.
+- Keep throwaway artifacts separate from production source. Use existing tooling and respect dependency permissions. Use the real stack when framework or runtime behavior is the question; a lightweight mock is not evidence of production integration or performance.
+- For visual alternatives, show clearly labeled variants and exercise the relevant interaction. For technical probes, report observed output and limitations. Do not build extra variants after the uncertainty is resolved.
+- Label what is disposable and what was actually demonstrated. Moving a prototype into production is a separate authorized implementation with normal verification, not an automatic promotion.
 
 ## Existing failures
 

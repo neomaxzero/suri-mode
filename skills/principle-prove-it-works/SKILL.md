@@ -25,6 +25,8 @@ Match each completion claim to direct evidence from the actual result. A proxy, 
 
 Automate checks that are important to repeat, error-prone by hand, or needed for a complex comparison. Prefer existing tools over new scripts. Do not add trivial tests or permanent maintenance solely to produce an evidence artifact.
 
+Do not add tests that only repeat literal values from static configuration. Test configuration only when enforcing a cross-entry invariant, preventing a known regression, or proving user-visible behavior that types and existing validation cannot cover.
+
 Keep enough evidence to reproduce consequential findings: the command or steps, target version, relevant conditions, and observed result. Avoid secrets and unnecessary output. Commit evidence only when requested or required by the repository's workflow.
 
 ## Report the boundary of proof

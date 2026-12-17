@@ -9,7 +9,7 @@ Prefer code without explanatory comments. Preserve decisions and constraints tha
 
 ## Author within the current scope
 
-- Do not add explanatory comments to code. Prefer clear names and straightforward structure, but do not invent abstractions, wrappers, or broad refactors just to replace prose.
+- Do not add explanatory comments unless the user asks for one. Prefer clear names and straightforward structure. Do not invent abstractions, wrappers, or broad refactors to replace prose.
 - Put non-obvious rationale, rejected alternatives, and constraints in the commit message or PR description associated with the change. Identify the affected symbol or path and cite relevant evidence so later investigation can find the reason.
 - This policy does not require deleting comments from every file touched. Limit cleanup to the requested scope and preserve unrelated user edits.
 

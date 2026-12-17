@@ -29,9 +29,11 @@ Prefer evidence from the current data flow, public contracts, storage boundaries
 
 ## Decision principles
 
+- Prefer uniform solutions when cases share the same structure. Introduce exceptions only when a real difference in behavior, cost, or safety justifies them. If a condition adds complexity without a concrete benefit, remove it and apply the general mechanism. Do not justify special cases with hypothetical performance concerns.
 - Prefer transforming data or configuration at the boundary when the generic engine already supports the required behavior.
 - Prefer explicit static data when the domain is finite and known. Do not add runtime generation or configurability without demonstrated variability.
 - Keep domain exceptions inside their owning domain. Do not leak them into shared engines, global contexts, or UI orchestration.
+- Keep a feature's state transitions, eligibility, and completion rules within its owning module. Composition roots may supply general lifecycle inputs, but should not coordinate feature-specific steps merely because they already receive the relevant callbacks. Extracting state into a hook is insufficient if the root still owns those decisions; prefer a local owner over global events or a new context when no shared ownership is needed.
 - Preserve dependency direction. Domain code may prepare inputs for generic code; generic code should not learn domain concepts.
 - Challenge new concepts that cross multiple layers. Require each new public parameter, shared type, adapter, or alternate execution path to justify its maintenance cost.
 - Keep UI components focused on interaction and presentation. Move domain policy out when the UI merely forwards or branches on it.
