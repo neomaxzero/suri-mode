@@ -25,9 +25,10 @@ Use the section that matches the change. For a consequential result that is hard
 ## Native mobile features and UI
 
 - Run relevant static checks and existing tests.
-- Build and install the application with the repository's existing Android emulator or iOS simulator workflow.
-- Exercise the changed journey on the native target that ships to users.
-- Visually inspect every UI change and capture evidence from the emulator or simulator.
+- Use the native target and runner specified for this project and machine. Let the runner handle its own build and installation. If no target is specified, use the project's Android emulator or iOS simulator workflow.
+- Exercise the changed journey on the selected target. When the workflow uses a physical phone, run an emulator only if the task or project also requires it.
+- If the required target is unavailable, continue independent checks and report the blocker. Report coverage from other devices separately. It cannot satisfy the missing check.
+- Visually inspect every UI change and capture evidence on the tested target.
 - Check native application logs for relevant runtime errors.
 - Do not use a web fixture as final visual evidence for a native mobile surface. A web fixture may only support diagnosis and must be labeled as such.
 

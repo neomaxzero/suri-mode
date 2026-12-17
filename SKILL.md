@@ -32,7 +32,7 @@ Choose one primary route for the current phase. Read only the relevant section. 
 ## Verify and report
 
 - Before editing, name the observable outcome and how to check it through the real entry point. Run relevant existing checks and inspect the final diff. Add tests only when they protect meaningful behavior.
-- Read the relevant part of [verification](references/verification.md) for browser or native UI changes, visual fidelity, or when the normal check cannot establish the result.
+- Follow applicable repository and machine verification instructions, including any required skill, within their stated scope. Read the relevant part of [verification](references/verification.md) for browser or native changes, visual fidelity, or when the normal check cannot establish the result.
 - If a check fails and the failure may predate the change, follow [Existing failures](references/day-workflows.md#existing-failures) before attributing it or claiming completion.
 - For important decisions or material uncertainty, use [decision review](references/decision-review.md). State observed facts directly. Identify what remains uncertain and why it matters.
 - Give compact progress updates when findings, decisions, or next actions change. Keep the final reply focused on the result and its evidence.
